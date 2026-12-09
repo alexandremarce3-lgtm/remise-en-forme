@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Remise en forme</title>
-<meta name="claude:search" content="Application de suivi de remise en forme : quêtes du jour à cocher, séance maison du matin avec minuteur, programme de salle avec carnet de charges, menus de la semaine, liste de courses du mois et suivi du poids et du tour de taille. Interface sombre bleu nuit façon fenêtres de jeu, avec onglets en bas, façon carnet d'entraînement ou appli de fitness.">
+<meta name="claude:search" content="Application de suivi de remise en forme : quêtes du jour à cocher, séance maison du matin avec minuteur, programme de salle avec carnet de charges et pictogrammes d'exercices, menus de la semaine avec recettes, liste de courses du mois et suivi du poids et du tour de taille. Interface sombre bleu nuit façon fenêtres de jeu, avec onglets en bas, façon carnet d'entraînement ou appli de fitness.">
 <meta name="theme-color" content="#070b14">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -74,6 +74,14 @@ tr.now td{background:var(--goldbg)}
 .ok{width:48px;padding:0;display:grid;place-content:center}
 .ok[aria-pressed=true]{background:var(--ok);border-color:transparent;color:#fff}
 .last{font-size:14px;color:var(--vio);margin-top:4px}
+.exh{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center}
+.pic{width:120px;height:90px;border:1px solid #3d8bff55;border-radius:4px;background:radial-gradient(circle at 50% 40%,#123166,#08101e);box-shadow:inset 0 0 18px #3d8bff22}
+.pic .b{fill:none;stroke:#d6e6ff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}.pic .hd{fill:#d6e6ff}
+.pic .e{fill:none;stroke:#3d8bff;stroke-width:2.6;stroke-linecap:round}.pic .w{stroke-width:5}.pic .gr{stroke:#1c2e4d;stroke-width:1.5}
+.pic .ar{fill:none;stroke:#3d8bff;stroke-width:1.6;stroke-dasharray:3 3}
+details.how{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}details.how summary{cursor:pointer;color:var(--vio);font-weight:600;min-height:32px}
+details.how a{color:var(--vio)}
+.xp{height:6px;background:var(--sf2);border-radius:3px;margin-top:8px;overflow:hidden}.xp i{display:block;height:100%;background:var(--gold);box-shadow:0 0 10px #3d8bff}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .stats div{background:var(--sf2);border-radius:12px;padding:10px}
 .stats .num{font-size:28px;display:block}.stats span{font-size:13px;color:var(--mut)}
@@ -149,6 +157,68 @@ const COURSES=[
 const TGTG=['Bananes : 7 (shaker du matin)','Autres fruits : 7 (collation)','Légumes frais : environ 2 kg','Salade, tomates, concombre pour 3 crudités','Pain : une demi-baguette pour les tartines du samedi'];
 const TGTG_TIPS=['Bananes très mûres : en rondelles au congélateur, pour un shaker plus crémeux.','N\'importe quel légume remplace celui du menu.','Trop de légumes : grande soupe le samedi ou plaque de légumes rôtis, en portions au congélateur.','Pain : tranché et congelé tout de suite, puis grille-pain.','Viennoiseries : elles comptent comme le grignotage du jour.'];
 
+/* ---------- Fiches exercices : pictogramme + consignes ---------- */
+const L=p=>`<polyline class="b" points="${p}"/>`,Q=p=>`<polyline class="e" points="${p}"/>`,H=(x,y)=>`<circle class="hd" cx="${x}" cy="${y}" r="5.5"/>`,C=(x,y,r)=>`<circle class="e" cx="${x}" cy="${y}" r="${r}"/>`,A=p=>`<polyline class="ar" points="${p}" marker-end="url(#ah)"/>`,DB=(x,y)=>`<line class="e w" x1="${x-6}" y1="${y}" x2="${x+6}" y2="${y}"/>`;
+const PIC={
+ sq:C(56,36,8)+Q('46,36 66,36')+H(70,25)+L('64,34 50,60 72,64 62,82')+L('58,82 72,82')+L('64,34 58,42 56,36')+A('100,74 100,40'),
+ bp:Q('22,62 98,62')+Q('30,62 30,82')+Q('90,62 90,82')+H(28,53)+L('36,57 74,57 86,64 92,82')+L('42,57 39,44 43,32')+C(43,29,8)+A('64,48 64,24'),
+ row:H(84,35)+L('55,82 52,66 45,52 77,42')+L('77,42 72,54 74,64')+C(74,66,8)+Q('60,66 88,66')+A('100,74 100,50'),
+ ohp:H(60,21)+L('60,30 60,54')+L('56,54 54,68 52,82')+L('64,54 66,68 68,82')+L('50,31 70,31')+L('50,31 43,31 43,15')+L('70,31 77,31 77,15')+DB(43,13)+DB(77,13)+A('100,40 100,12'),
+ crp:Q('100,82 100,8')+Q('94,12 106,12')+H(77,50)+L('34,82 52,82 52,62 70,48')+L('70,48 72,40')+Q('100,14 73,40')+A('90,46 88,68'),
+ rdl:H(84,41)+L('55,82 57,66 45,50 77,44')+L('77,44 70,66')+C(70,68,8)+Q('56,68 84,68')+A('100,76 100,48'),
+ pull:Q('28,10 92,10')+Q('30,10 30,24')+Q('90,10 90,24')+H(60,22)+L('48,10 47,24 54,32 66,32 73,24 72,10')+L('60,30 60,56')+L('57,56 55,72 58,84')+L('63,56 65,72 62,84')+A('104,60 104,30'),
+ idb:Q('60,62 36,34')+Q('60,62 80,62')+Q('62,62 62,82')+Q('36,34 34,82')+H(34,29)+L('60,58 42,38')+L('60,58 78,57 84,82')+L('42,38 38,28 45,14')+DB(45,12)+A('102,40 102,14'),
+ lun:H(56,21)+L('56,30 56,54')+L('56,54 40,62 40,82')+L('56,54 68,78 82,80')+L('56,32 56,56')+DB(56,58)+A('100,48 100,74'),
+ fp:Q('104,82 104,8')+Q('98,32 110,32')+H(45,21)+L('45,30 45,54 45,82')+L('45,32 34,28 54,24')+Q('104,32 54,24')+A('92,44 66,44'),
+ hlr:Q('30,10 90,10')+Q('32,10 32,24')+Q('88,10 88,24')+L('60,10 60,30')+H(66,24)+L('60,30 60,54')+L('60,54 80,52 96,50')+A('96,72 84,58'),
+ lp:Q('30,82 104,18')+Q('20,52 32,74')+H(20,44)+L('26,52 40,72')+L('40,72 54,52 72,44')+Q('64,32 80,56')+A('82,64 100,48'),
+ dip:Q('34,42 86,42')+Q('38,42 38,82')+Q('82,42 82,82')+H(62,11)+L('60,20 52,30 60,42')+L('60,20 60,46')+L('60,46 58,62 70,66')+A('100,36 100,12'),
+ hrow:Q('20,70 62,70')+Q('86,50 86,74')+Q('100,82 100,40')+H(46,31)+L('40,66 44,40')+L('40,66 62,58 82,62')+L('44,40 34,48 52,50')+Q('98,56 52,50')+A('76,40 56,40'),
+ lat:H(60,21)+L('60,30 60,54')+L('56,54 54,68 52,82')+L('64,54 66,68 68,82')+L('50,31 70,31')+L('50,31 30,34')+L('70,31 90,34')+DB(28,34)+DB(92,34)+A('14,56 22,38'),
+ arm:H(55,21)+L('55,30 55,56')+L('55,56 52,70 52,82')+L('55,56 58,70 60,82')+L('55,32 55,50 66,38')+DB(68,36)+A('84,58 80,36'),
+ lc:Q('22,58 92,58')+Q('30,58 30,82')+Q('86,58 86,82')+H(28,48)+L('36,52 66,52 84,52 90,36')+C(90,34,4)+A('104,56 100,30'),
+ pl:H(27,61)+L('36,64 94,80')+L('36,64 36,82 50,82')+A('60,40 84,40')
+};
+const EXG={
+ sq:['Barre sur rack à squat (ou presse à cuisses)',['Barre sur le haut du dos, pieds largeur d\'épaules.','Descends en poussant les fesses en arrière, genoux dans l\'axe des pieds.','Remonte en poussant dans les talons, buste gainé.'],'Genoux qui rentrent vers l\'intérieur.','squat barre technique'],
+ bp:['Banc plat + barre',['Allongé, pieds au sol, omoplates serrées.','Descends la barre au milieu de la poitrine.','Pousse vers le haut sans décoller les fesses.'],'Faire rebondir la barre sur la poitrine.','développé couché technique'],
+ row:['Barre (ou machine à rowing)',['Buste penché à 45°, dos plat, genoux un peu fléchis.','Tire la barre vers le nombril, coudes le long du corps.','Redescends lentement, bras tendus.'],'Arrondir le dos.','rowing barre buste penché technique'],
+ ohp:['2 haltères, debout ou assis sur un banc à dossier',['Haltères à hauteur d\'épaules, paumes vers l\'avant.','Pousse au-dessus de la tête.','Redescends à hauteur des oreilles.'],'Cambrer le bas du dos.','développé militaire haltères technique'],
+ crp:['Poulie haute + corde',['À genoux face à la poulie, corde près du front.','Enroule le buste vers le bas en contractant les abdos.','Remonte doucement sans tirer avec les bras.'],'Tirer avec les bras au lieu des abdos.','crunch poulie haute à genoux'],
+ rdl:['Barre (ou 2 haltères)',['Debout, barre contre les cuisses, genoux légèrement fléchis.','Pousse les fesses loin en arrière, la barre glisse le long des jambes jusqu\'aux tibias.','Remonte en serrant les fessiers.'],'Dos rond ou genoux qui plient trop.','soulevé de terre roumain technique'],
+ pull:['Barre de traction (ou machine de tirage vertical)',['Mains un peu plus larges que les épaules.','Tire jusqu\'au menton au-dessus de la barre (ou la barre de la machine vers le haut de la poitrine).','Redescends bras presque tendus, sans balancer.'],'Se balancer pour monter.','tractions débutant technique'],
+ idb:['Banc incliné à 30-45° + 2 haltères',['Dos contre le banc, haltères au-dessus de la poitrine.','Descends jusqu\'à la poitrine, coudes à 45°.','Pousse vers le haut en rapprochant les haltères.'],'Banc trop incliné : ce sont alors les épaules qui travaillent.','développé incliné haltères technique'],
+ lun:['2 haltères',['Debout, haltères le long du corps.','Recule une jambe et descends le genou arrière près du sol.','Reviens en poussant sur le talon avant.'],'Genou avant qui part loin devant le pied.','fentes arrière haltères technique'],
+ fp:['Poulie à hauteur du visage + corde',['Debout face à la poulie, corde en main, bras tendus.','Tire la corde vers le visage, coudes hauts et écartés.','Serre les omoplates 1 s puis relâche.'],'Coudes trop bas.','face pull poulie technique'],
+ hlr:['Barre de traction (ou chaise romaine)',['Suspendu bras tendus, corps immobile.','Monte les jambes jusqu\'à l\'horizontale, genoux pliés au début.','Redescends lentement sans balancer.'],'Prendre de l\'élan.','relevé de jambes suspendu technique'],
+ lp:['Machine presse à cuisses',['Dos plaqué, pieds largeur d\'épaules au milieu du plateau.','Descends le plateau jusqu\'à 90° aux genoux.','Pousse sans verrouiller les genoux en haut.'],'Bas du dos qui décolle du dossier.','presse à cuisses technique'],
+ dip:['Barres parallèles (ou machine à dips / développé)',['Bras tendus sur les barres, buste légèrement penché.','Descends jusqu\'à 90° aux coudes.','Remonte en poussant.'],'Descendre trop bas : stress sur les épaules.','dips barres parallèles technique'],
+ hrow:['Poulie basse + poignée, assis',['Assis, pieds sur la plateforme, dos droit.','Tire la poignée vers le bas du ventre, coudes serrés.','Reviens bras tendus sans arrondir le dos.'],'Basculer le buste en arrière pour tirer.','tirage horizontal poulie basse technique'],
+ lat:['2 haltères légers',['Debout, haltères le long du corps.','Monte les bras sur les côtés jusqu\'aux épaules, coudes un peu fléchis.','Redescends lentement.'],'Charge trop lourde et élan.','élévations latérales haltères technique'],
+ arm:['Haltères + poulie haute avec corde',['Curl : coudes collés au corps, monte l\'haltère vers l\'épaule.','Extension : face à la poulie, coudes fixes, pousse la corde vers le bas.','Enchaîne les deux sans pause.'],'Coudes qui bougent.','curl haltère et extension triceps poulie'],
+ lc:['Machine leg curl + machine à abduction',['Leg curl : allongé, rouleau au-dessus des talons, ramène les talons vers les fesses.','Abduction : assis, écarte les cuisses contre les coussins.','Mouvements lents, 1 s de pause en contraction.'],'Décoller les hanches du banc.','leg curl allongé machine technique'],
+ pl:['Tapis de sol',['Appui sur les avant-bras et la pointe des pieds.','Corps aligné de la tête aux talons, abdos et fessiers serrés.','Respire normalement et tiens le temps indiqué.'],'Fesses trop hautes ou dos creusé.','gainage planche technique']
+};
+const pic=id=>`<svg class="pic" viewBox="0 0 120 90" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3d8bff"/></marker></defs><line class="gr" x1="6" y1="83" x2="114" y2="83"/>${PIC[id]||''}</svg>`;
+
+/* ---------- Recettes des plats du dimanche (4 portions) ---------- */
+const REC={
+ chili:['Chili con carne',['600 g de bœuf haché 5 %','2 boîtes de haricots rouges','2 boîtes de tomates concassées','1 oignon, 2 gousses d\'ail','Cumin, paprika, piment'],['Fais revenir l\'oignon et l\'ail 3 min dans 1 c. à soupe d\'huile.','Ajoute le bœuf, fais-le dorer 5 min.','Ajoute les épices, les tomates et les haricots égouttés.','Laisse mijoter 20 min, puis répartis en 4 boîtes.']],
+ tandoori:['Poulet tandoori',['600 g de blanc de poulet en dés','2 c. à soupe de mélange tandoori','1 c. à soupe d\'huile, sel'],['Mélange le poulet, les épices et l\'huile, laisse reposer 10 min.','Cuis au four 20 min à 200 °C, ou 12 min à la poêle.','Répartis en 4 boîtes.']],
+ bolo:['Bolognaise de dinde',['600 g de dinde hachée','2 boîtes de tomates concassées','2 carottes râpées, 1 oignon, 1 gousse d\'ail','Herbes de Provence'],['Fais revenir l\'oignon, l\'ail et les carottes 5 min.','Ajoute la dinde, fais-la colorer 5 min.','Ajoute les tomates et les herbes, mijote 20 min.','Répartis en 4 boîtes ; les pâtes se cuisent le jour même.']],
+ soja:['Sauté de porc soja-gingembre',['600 g de porc en dés','4 c. à soupe de sauce soja','1 c. à café de gingembre, 1 gousse d\'ail','500 g de poêlée asiatique surgelée'],['Saisis le porc 6 min à feu vif dans un peu d\'huile.','Ajoute l\'ail, le gingembre et la sauce soja.','Ajoute la poêlée surgelée, 8 min à feu moyen.','Répartis en 4 boîtes.']],
+ boeuf:['Bœuf carottes',['600 g de paleron en cubes','600 g de carottes en rondelles','1 oignon, thym, laurier'],['Fais dorer la viande 5 min en cocotte.','Ajoute l\'oignon et les carottes, couvre d\'eau, ajoute thym et laurier.','Mijote 2 h à couvert, à feu doux (45 min en autocuiseur).','Répartis en 4 boîtes : c\'est encore meilleur réchauffé.']],
+ dahl:['Dahl de lentilles corail au poulet',['600 g de poulet en dés','250 g de lentilles corail','1 boîte de tomates, 200 ml de lait de coco léger','1 oignon, 1 c. à soupe de pâte de curry'],['Fais revenir l\'oignon et le curry 2 min.','Ajoute le poulet, 5 min.','Ajoute les lentilles rincées, les tomates, le lait de coco et 500 ml d\'eau.','Cuis 20 min en remuant, puis répartis en 4 boîtes.']],
+ boulettes:['Boulettes de bœuf sauce tomate',['600 g de bœuf haché 5 %','3 c. à soupe de chapelure, 1 gousse d\'ail','2 boîtes de tomates concassées, herbes'],['Mélange le bœuf, la chapelure et l\'ail, forme une vingtaine de boulettes.','Fais-les dorer 5 min à la poêle.','Ajoute les tomates et les herbes, mijote 15 min.','Répartis en 4 boîtes.']],
+ curry:['Curry de porc au lait de coco',['600 g de porc en dés','200 ml de lait de coco léger','1 c. à soupe de pâte de curry, 1 oignon','300 g de légumes surgelés'],['Fais revenir l\'oignon et le curry 2 min.','Ajoute le porc, 6 min.','Ajoute le lait de coco et les légumes, mijote 15 min.','Répartis en 4 boîtes.']]
+};
+const MREC={A:['chili','tandoori'],B:['bolo','soja'],C:['boeuf','dahl'],D:['boulettes','curry']};
+const SUPERU=['Marque U sur les basiques (riz, pâtes, avoine, conserves, surgelés) : souvent moins chère que les grandes marques, compare le prix au kilo sur l\'étiquette.','Viande : prends les barquettes en format familial et les steaks hachés 5 % surgelés, puis portionne à la maison.','Poissons et légumes : le rayon surgelés est le plus rentable pour un mois entier.','Sur le drive Courses U, enregistre cette liste en favori : le mois suivant, tu la recommandes en deux minutes.','Utilise ta carte de fidélité du magasin et regarde les promos de la semaine sur la viande, à congeler aussitôt.'];
+
+/* ---------- Niveau et rang ---------- */
+function level(){let xp=0;for(const k in D)if(k.startsWith('d-')){const o=D[k]||{};for(const q in o)if(q!=='tours'&&o[q]===true)xp+=10}
+ const lv=Math.floor(xp/100)+1,rk=lv>=55?'S':lv>=35?'A':lv>=20?'B':lv>=10?'C':lv>=5?'D':'E';return{xp,lv,rk,pc:xp%100}}
+
 /* ---------- Stockage : cloud si disponible, sinon cet appareil ---------- */
 const LS='rf-v1';
 let D={};try{D=JSON.parse(localStorage.getItem(LS)||'{}')||{}}catch(e){D={}}
@@ -207,7 +277,7 @@ function vToday(){
  return `<h1>Quêtes du jour</h1><p class="mut">${esc(DAYS[dow(t)]+' '+fmt(t))}</p>
  <div class="hero"><div class="ring"><svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="58" fill="none" stroke="var(--line)" stroke-width="12"/><circle cx="70" cy="70" r="58" fill="none" stroke="var(--gold)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-done/Q.length)}"/></svg><b>${done}/${Q.length}<small>quêtes</small></b></div>
  <div><h3>${i.started?'Semaine '+i.week+' - '+i.phase:'Le programme démarre le '+fmt(start())}</h3>
- <span class="tag g">Menu semaine ${i.menu}</span>${i.gym?'<span class="tag">Salle '+i.gym+'</span>':''}${i.deload?'<span class="tag">Semaine allégée</span>':''}<span class="tag">Série : ${streak()} j</span></div></div>
+ <span class="tag g">Menu semaine ${i.menu}</span>${i.gym?'<span class="tag">Salle '+i.gym+'</span>':''}${i.deload?'<span class="tag">Semaine allégée</span>':''}<span class="tag">Série : ${streak()} j</span>${(()=>{const L=level();return `<p class="mut" style="margin:10px 0 0">Niveau ${L.lv} · Rang ${L.rk} · ${L.pc}/100 XP</p><div class="xp"><i style="width:${L.pc}%"></i></div>`})()}</div></div>
  <div class="card">${Q.map(([k,l])=>`<div class="q${st[k]?' done':''}"><input type="checkbox" class="chk" id="q-${k}" data-q="${k}"${st[k]?' checked':''}><label for="q-${k}">${esc(l)}</label></div>`).join('')}</div>
  <div class="row"><button class="pri" data-go="matin">Séance du matin</button>${i.gym?`<button data-go="salle">Ouvrir la séance ${i.gym}</button>`:''}</div>
  <h2>Au menu aujourd'hui</h2><div class="meals"><div><span class="mut">Déjeuner</span><br>${esc(m[0])}</div><div><span class="mut">Dîner</span><br>${esc(m[1])}</div></div>
@@ -242,7 +312,9 @@ function vSalle(){
  <div class="card"><h3>${esc(G.t)}</h3><p class="mut" style="margin:6px 0 0">Avant : 5 min de vélo ou elliptique, la routine genoux, 2 séries légères. Après : 10 min de cardio. ${esc(TIP_G[i.phase])}${i.deload?' Semaine allégée : une série de moins, charges stables.':''}</p>
  <p class="mut" style="margin:6px 0 0">Charge : 1 à 2 reps en réserve. Haut de la fourchette sur toutes les séries = +2,5 kg (haut) ou +5 kg (bas). Si le genou tire, presse en amplitude réduite.</p></div>
  ${G.ex.map(([id,name,n,reps,rest])=>{const l=lastFor(gymSel,id),cur=ses.ex[id]||[];const N=setsN(n,i);
-  return `<div class="card"><h3>${esc(name)}</h3><span class="mut">${N} × ${esc(reps)} · repos ${rest>=60?Math.floor(rest/60)+' min'+(rest%60?' '+rest%60:''):rest+' s'}</span>
+  const g=EXG[id]||['',[],'',''];
+  return `<div class="card"><div class="exh">${pic(id)}<div><h3>${esc(name)}</h3><span class="mut">${N} × ${esc(reps)} · repos ${rest>=60?Math.floor(rest/60)+' min'+(rest%60?' '+rest%60:''):rest+' s'}</span><div class="mut">Matériel : ${esc(g[0])}</div></div></div>
+  <details class="how"><summary>Comment faire</summary><ol class="l">${g[1].map(x=>'<li>'+esc(x)+'</li>').join('')}</ol><p class="mut" style="margin:4px 0">À éviter : ${esc(g[2])}</p><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(g[3])}" target="_blank" rel="noopener">Voir une démo vidéo</a></details>
   ${l?`<div class="last">Dernière fois (${fmt(parse(l.d))}) : ${l.a.filter(s=>s&&s.kg).map(s=>esc(s.kg)+' kg × '+esc(s.r||'?')).join(' · ')}</div>`:''}
   <div class="sets">${Array.from({length:N},(_,k)=>{const s=cur[k]||{};return `<span>S${k+1}</span><input inputmode="decimal" placeholder="kg" aria-label="Série ${k+1} charge" data-in="kg" data-id="${id}" data-k="${k}" value="${esc(s.kg||'')}"><input inputmode="numeric" placeholder="reps" aria-label="Série ${k+1} répétitions" data-in="r" data-id="${id}" data-k="${k}" value="${esc(s.r||'')}"><button class="ok" aria-label="Série faite, lancer le repos" data-act="set" data-id="${id}" data-k="${k}" data-rest="${rest}" aria-pressed="${!!s.ok}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg></button>`}).join('')}</div></div>`}).join('')}
  <button class="pri" data-act="gymdone" style="width:100%">${get(dayK(t),{}).salle?'Séance validée':'Valider la séance '+gymSel}</button>
@@ -256,10 +328,11 @@ function vMenus(){
   h+=segBtns(['A','B','C','D'].map(x=>[x,'Semaine '+x+(x===i.menu?' (en cours)':'')]),menuSel,'msel')+
   `<div class="card"><h3>Semaine ${menuSel} - ${esc(M.t)}</h3><p class="mut">À cuisiner le dimanche : ${esc(M.lot)}.</p>
   <table class="stack"><thead><tr><th>Jour</th><th>Déjeuner</th><th>Dîner</th></tr></thead><tbody>${M.d.map((r,k)=>`<tr${menuSel===i.menu&&k===dow(t)?' class="now"':''}><td><b>${DAYS[k]}</b></td><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table></div>
+  <h2>Recettes du dimanche</h2>${MREC[menuSel].map(r=>{const R=REC[r];return `<div class="card"><details class="how" style="border:0;margin:0;padding:0"><summary>${esc(R[0])} - 4 portions</summary><p class="mut" style="margin:6px 0 2px">Ingrédients</p><ul class="l">${R[1].map(x=>'<li>'+esc(x)+'</li>').join('')}</ul><p class="mut" style="margin:6px 0 2px">Étapes</p><ol class="l">${R[2].map(x=>'<li>'+esc(x)+'</li>').join('')}</ol></details></div>`}).join('')}
   <p class="mut">Portions : 150 g de viande ou poisson (cru), 70 g de féculents (cru) ou 200 g de pommes de terre, légumes à volonté. Ordre du mois en cours : ${ORD[Math.floor(Math.max(0,i.week-1)/4)%4].join(', ')}.</p>`}
  else if(menuTab==='courses'){const mk='c-'+ymd(t).slice(0,7),c=get(mk,{});let tot=0,dn=0;
   const body=COURSES.map(([g,items],gi)=>`<div class="card"><h3>${esc(g)}</h3>${items.map((x,xi)=>{const id=gi+'.'+xi;tot++;if(c[id])dn++;return `<div class="q${c[id]?' done':''}"><input type="checkbox" class="chk" id="c${gi}_${xi}" data-c="${id}" data-ck="${mk}"${c[id]?' checked':''}><label for="c${gi}_${xi}">${esc(x)}</label></div>`}).join('')}</div>`).join('');
-  h+=`<p class="mut">Liste de ${MO[t.getMonth()]} : ${dn}/${tot} cochés. Congèle la viande en sachets de 150 g et 600 g étiquetés par semaine.</p>${body}<button data-act="creset" data-ck="${mk}">Tout décocher</button>`}
+  h+=`<p class="mut">Liste de ${MO[t.getMonth()]} : ${dn}/${tot} cochés. Congèle la viande en sachets de 150 g et 600 g étiquetés par semaine.</p><div class="card"><h3>Astuces Super U</h3><ul class="l">${SUPERU.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul><a href="https://www.coursesu.com/" target="_blank" rel="noopener" style="color:var(--vio)">Ouvrir le drive Courses U</a></div>${body}<button data-act="creset" data-ck="${mk}">Tout décocher</button>`}
  else{const mon=addD(t,-dow(t)),tk='t-'+ymd(mon),c=get(tk,{});
   h+=`<p class="mut">Semaine du ${fmt(mon)} : ce que les paniers doivent couvrir.</p><div class="card">${TGTG.map((x,xi)=>`<div class="q${c[xi]?' done':''}"><input type="checkbox" class="chk" id="t${xi}" data-c="${xi}" data-ck="${tk}"${c[xi]?' checked':''}><label for="t${xi}">${esc(x)}</label></div>`).join('')}</div>
   <h2>Caser un panier</h2><ul class="l">${TGTG_TIPS.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul>`}
