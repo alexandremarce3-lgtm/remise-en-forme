@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Remise en forme</title>
-<meta name="claude:search" content="Application de suivi de remise en forme : quêtes du jour à cocher, séance maison du matin avec minuteur, programme de salle avec carnet de charges, menus de la semaine, liste de courses du mois et suivi du poids et du tour de taille. Interface sombre aubergine et or avec onglets en bas, façon carnet d'entraînement ou appli de fitness.">
-<meta name="theme-color" content="#110a1a">
+<meta name="claude:search" content="Application de suivi de remise en forme : quêtes du jour à cocher, séance maison du matin avec minuteur, programme de salle avec carnet de charges, menus de la semaine, liste de courses du mois et suivi du poids et du tour de taille. Interface sombre bleu nuit façon fenêtres de jeu, avec onglets en bas, façon carnet d'entraînement ou appli de fitness.">
+<meta name="theme-color" content="#070b14">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -14,47 +14,47 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: carnet d'entraînement personnel, motivant, sans bruit
-   IDEA: un journal de quêtes de jeu vidéo - chaque jour, des quêtes à valider
-   PICTURE: l'anneau d'XP du jour, grand, au-dessus des quêtes
-   COLOUR and TYPE: aubergine profond, or #D4AF37, violet ; Barlow Condensed + Barlow
+/* VOICE: sobre, concentré, interface de jeu de progression
+   IDEA: les fenêtres « système » d'un manhwa de chasseur - quêtes quotidiennes et montée de niveau
+   PICTURE: l'anneau d'XP du jour dans une fenêtre bleue lumineuse
+   COLOUR and TYPE: nuit abyssale #070B14, bleu système #3D8BFF, glace #D6E6FF ; Rajdhani + Barlow
    LAYOUT: une colonne de 680px, barre d'onglets fixe en bas, minuteur flottant */
-:root{color-scheme:light dark;--bg:light-dark(#f7f3ee,#110a1a);--sf:light-dark(#ffffff,#1c1228);--sf2:light-dark(#efe8f3,#271a36);--ink:light-dark(#1d1328,#f2ebf8);--mut:light-dark(#6c5f7a,#a99bb9);--gold:light-dark(#8a6d0c,#D4AF37);--goldbg:light-dark(#f6edcc,#372b10);--vio:light-dark(#4B0082,#b48be8);--line:light-dark(#e2d9ea,#34254a);--ok:light-dark(#1f7a4a,#5fd39a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#070b14;--sf:#0c1424;--sf2:#122038;--ink:#d6e6ff;--mut:#8196b8;--gold:#3d8bff;--goldbg:#0a1a35;--vio:#8fc1ff;--line:#1c2e4d;--ok:#3d8bff;--glow:0 0 0 1px #3d8bff1f,0 0 28px #3d8bff14}
+:root[data-theme=light]{color-scheme:dark}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(150px + env(safe-area-inset-bottom))}
-h1,h2,h3,.num{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:600;line-height:1.05;margin:0}
-h1{font-size:36px;text-wrap:balance}h2{font-size:24px;margin:26px 0 8px}h3{font-size:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;background:radial-gradient(120% 55% at 50% -8%,#0f2a57 0%,#070b1400 62%) fixed,var(--bg);overflow-x:clip;padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+h1,h2,h3,.num{font-family:Rajdhani,Barlow,sans-serif;font-weight:600;line-height:1.05;margin:0}
+h1{font-size:38px;text-wrap:balance;letter-spacing:.01em;text-shadow:0 0 22px #3d8bff55}h2{font-size:24px;margin:26px 0 8px}h3{font-size:20px}
 main{max-width:680px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 16px 18px}
-.card{background:var(--sf);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.card{background:linear-gradient(180deg,#0f1a2ecc,#0b1322cc);border:1px solid var(--line);border-radius:6px;padding:16px;margin:12px 0;box-shadow:var(--glow)}
 .mut{color:var(--mut);font-size:14px}
 button,input,textarea{font:inherit;font-size:16px;color:inherit}
 button{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--sf2);padding:0 14px;cursor:pointer}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.pri{background:var(--gold);color:#160d20;border-color:transparent;font-weight:600}
+.pri{background:var(--gold);color:#04101f;border-color:transparent;font-weight:600}
 input,textarea{min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 10px;width:100%}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-.hero{display:grid;grid-template-columns:140px 1fr;gap:18px;align-items:center;background:var(--goldbg);border-radius:20px;padding:18px;margin:14px 0}
-.ring{width:140px;height:140px;position:relative}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-.ring b{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font:700 38px/1 "Barlow Condensed",sans-serif}
+.hero{display:grid;grid-template-columns:140px 1fr;gap:18px;align-items:center;background:var(--goldbg);border-radius:6px;padding:18px;margin:14px 0;border:1px solid #3d8bff66;box-shadow:0 0 0 1px #3d8bff22,0 0 40px #3d8bff22,inset 0 0 40px #3d8bff12}
+.ring{width:140px;height:140px;position:relative}.ring svg{width:100%;height:100%;transform:rotate(-90deg);filter:drop-shadow(0 0 8px #3d8bffaa)}
+.ring b{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font:700 38px/1 Rajdhani,sans-serif}
 .ring b small{display:block;font:500 13px Barlow,sans-serif;color:var(--mut);margin-top:4px}
 .ring circle{transition:stroke-dashoffset .5s ease}
 .tag{display:inline-block;background:var(--sf2);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:600;margin:6px 6px 0 0}
-.tag.g{background:var(--gold);color:#160d20}
+.tag.g{background:var(--gold);color:#04101f}
 .q{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
 .q:last-child{border:0}.q label{flex:1;cursor:pointer}
 .q.done label{color:var(--mut);text-decoration:line-through}
 .chk{appearance:none;width:28px;height:28px;min-height:0;border:2px solid var(--gold);border-radius:8px;flex:none;display:grid;place-content:center;padding:0;margin:0;background:transparent;cursor:pointer}
 .chk:checked{background:var(--gold)}
-.chk:checked::after{content:"";width:12px;height:7px;border:3px solid #160d20;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-2px)}
+.chk:checked::after{content:"";width:12px;height:7px;border:3px solid #04101f;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-2px)}
 .seg{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
-.seg button[aria-pressed=true]{background:var(--gold);color:#160d20;border-color:transparent;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--gold);color:#04101f;border-color:transparent;font-weight:600}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .meals{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .meals div{background:var(--sf2);border-radius:12px;padding:10px 12px}
@@ -85,8 +85,8 @@ nav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--sf);border
 nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 10px;color:var(--mut);text-decoration:none;font-size:12px;font-weight:600}
 nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav a[aria-current=page]{color:var(--gold)}
-.tim{position:fixed;left:12px;right:12px;bottom:calc(70px + env(safe-area-inset-bottom));max-width:656px;margin:0 auto;z-index:6;background:var(--vio);color:#fff;border-radius:16px;padding:10px 14px;display:flex;align-items:center;gap:12px;box-shadow:0 8px 24px #0006}
-.tim[hidden]{display:none}.tim b{font:700 34px/1 "Barlow Condensed",sans-serif;min-width:80px}.tim span{flex:1;font-size:14px}
+.tim{position:fixed;left:12px;right:12px;bottom:calc(70px + env(safe-area-inset-bottom));max-width:656px;margin:0 auto;z-index:6;background:#0b1830;border:1px solid var(--gold);color:var(--ink);border-radius:6px;padding:10px 14px;display:flex;align-items:center;gap:12px;box-shadow:0 0 30px #3d8bff44}
+.tim[hidden]{display:none}.tim b{font:700 34px/1 Rajdhani,sans-serif;min-width:80px}.tim span{flex:1;font-size:14px}
 .tim button{background:#fff2;border-color:#fff4;color:#fff;min-height:40px}
 </style>
 <div class="tim" id="tim" hidden><b id="timv">0:00</b><span id="timl">Repos</span><button data-act="t15">+15 s</button><button data-act="tstop">Stop</button></div>
