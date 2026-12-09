@@ -76,8 +76,9 @@ tr.now td{background:var(--goldbg)}
 .last{font-size:14px;color:var(--vio);margin-top:4px}
 .exh{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center}
 .pic{width:120px;height:90px;border:1px solid #3d8bff55;border-radius:4px;background:radial-gradient(circle at 50% 40%,#123166,#08101e);box-shadow:inset 0 0 18px #3d8bff22}
-.pic .b{fill:none;stroke:#d6e6ff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}.pic .hd{fill:#d6e6ff}
-.pic .e{fill:none;stroke:#3d8bff;stroke-width:2.6;stroke-linecap:round}.pic .w{stroke-width:5}.pic .gr{stroke:#1c2e4d;stroke-width:1.5}
+.pic .b{fill:none;stroke:url(#gb);stroke-width:7.5;stroke-linecap:round;stroke-linejoin:round}.pic .hd{fill:url(#gb)}
+.pic .fg{filter:drop-shadow(0 0 2.5px #3d8bffcc)}
+.pic .e{fill:none;stroke:#3d8bff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}.pic circle.e{fill:#0b1e3d;stroke-width:3.4}.pic .w{stroke-width:7}.pic .gr{stroke:#1c2e4d;stroke-width:1.5}
 .pic .ar{fill:none;stroke:#3d8bff;stroke-width:1.6;stroke-dasharray:3 3}
 details.how{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}details.how summary{cursor:pointer;color:var(--vio);font-weight:600;min-height:32px}
 details.how a{color:var(--vio)}
@@ -158,7 +159,7 @@ const TGTG=['Bananes : 7 (shaker du matin)','Autres fruits : 7 (collation)','Lé
 const TGTG_TIPS=['Bananes très mûres : en rondelles au congélateur, pour un shaker plus crémeux.','N\'importe quel légume remplace celui du menu.','Trop de légumes : grande soupe le samedi ou plaque de légumes rôtis, en portions au congélateur.','Pain : tranché et congelé tout de suite, puis grille-pain.','Viennoiseries : elles comptent comme le grignotage du jour.'];
 
 /* ---------- Fiches exercices : pictogramme + consignes ---------- */
-const L=p=>`<polyline class="b" points="${p}"/>`,Q=p=>`<polyline class="e" points="${p}"/>`,H=(x,y)=>`<circle class="hd" cx="${x}" cy="${y}" r="5.5"/>`,C=(x,y,r)=>`<circle class="e" cx="${x}" cy="${y}" r="${r}"/>`,A=p=>`<polyline class="ar" points="${p}" marker-end="url(#ah)"/>`,DB=(x,y)=>`<line class="e w" x1="${x-6}" y1="${y}" x2="${x+6}" y2="${y}"/>`;
+const L=p=>`<polyline class="b" points="${p}"/>`,Q=p=>`<polyline class="e" points="${p}"/>`,H=(x,y)=>`<circle class="hd" cx="${x}" cy="${y}" r="6.8"/>`,C=(x,y,r)=>`<circle class="e" cx="${x}" cy="${y}" r="${r}"/>`,A=p=>`<polyline class="ar" points="${p}" marker-end="url(#ah)"/>`,DB=(x,y)=>`<line class="e w" x1="${x-6}" y1="${y}" x2="${x+6}" y2="${y}"/>`;
 const PIC={
  sq:C(56,36,8)+Q('46,36 66,36')+H(70,25)+L('64,34 50,60 72,64 62,82')+L('58,82 72,82')+L('64,34 58,42 56,36')+A('100,74 100,40'),
  bp:Q('22,62 98,62')+Q('30,62 30,82')+Q('90,62 90,82')+H(28,53)+L('36,57 74,57 86,64 92,82')+L('42,57 39,44 43,32')+C(43,29,8)+A('64,48 64,24'),
@@ -199,7 +200,7 @@ const EXG={
  lc:['Machine leg curl + machine à abduction',['Leg curl : allongé, rouleau au-dessus des talons, ramène les talons vers les fesses.','Abduction : assis, écarte les cuisses contre les coussins.','Mouvements lents, 1 s de pause en contraction.'],'Décoller les hanches du banc.','leg curl allongé machine technique'],
  pl:['Tapis de sol',['Appui sur les avant-bras et la pointe des pieds.','Corps aligné de la tête aux talons, abdos et fessiers serrés.','Respire normalement et tiens le temps indiqué.'],'Fesses trop hautes ou dos creusé.','gainage planche technique']
 };
-const pic=id=>`<svg class="pic" viewBox="0 0 120 90" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3d8bff"/></marker></defs><line class="gr" x1="6" y1="83" x2="114" y2="83"/>${PIC[id]||''}</svg>`;
+const pic=id=>`<svg class="pic" viewBox="0 0 120 90" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3d8bff"/></marker><linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef5ff"/><stop offset="1" stop-color="#9cc4ff"/></linearGradient></defs><line class="gr" x1="6" y1="86" x2="114" y2="86"/><g class="fg">${PIC[id]||''}</g></svg>`;
 
 /* ---------- Recettes des plats du dimanche (4 portions) ---------- */
 const REC={
