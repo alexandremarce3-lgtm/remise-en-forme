@@ -74,7 +74,8 @@ tr.now td{background:var(--goldbg)}
 .ok{width:48px;padding:0;display:grid;place-content:center}
 .ok[aria-pressed=true]{background:var(--ok);border-color:transparent;color:#fff}
 .last{font-size:14px;color:var(--vio);margin-top:4px}
-.exh{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center}
+.exh{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center}.exh.noimg{display:block}
+.ill{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:4px;border:1px solid #3d8bff55;box-shadow:0 0 24px #3d8bff22;margin-bottom:12px;background:#08101e}
 .pic{width:120px;height:90px;border:1px solid #3d8bff55;border-radius:4px;background:radial-gradient(circle at 50% 40%,#123166,#08101e);box-shadow:inset 0 0 18px #3d8bff22}
 .pic .b{fill:none;stroke:url(#gb);stroke-width:7.5;stroke-linecap:round;stroke-linejoin:round}.pic .hd{fill:url(#gb)}
 .pic .fg{filter:drop-shadow(0 0 2.5px #3d8bffcc)}
@@ -200,6 +201,7 @@ const EXG={
  lc:['Machine leg curl + machine à abduction',['Leg curl : allongé, rouleau au-dessus des talons, ramène les talons vers les fesses.','Abduction : assis, écarte les cuisses contre les coussins.','Mouvements lents, 1 s de pause en contraction.'],'Décoller les hanches du banc.','leg curl allongé machine technique'],
  pl:['Tapis de sol',['Appui sur les avant-bras et la pointe des pieds.','Corps aligné de la tête aux talons, abdos et fessiers serrés.','Respire normalement et tiens le temps indiqué.'],'Fesses trop hautes ou dos creusé.','gainage planche technique']
 };
+const IMG=['sq','bp','row','ohp','crp','rdl','pull','idb','lun','fp','hlr','lp'];
 const pic=id=>`<svg class="pic" viewBox="0 0 120 90" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3d8bff"/></marker><linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef5ff"/><stop offset="1" stop-color="#9cc4ff"/></linearGradient></defs><line class="gr" x1="6" y1="86" x2="114" y2="86"/><g class="fg">${PIC[id]||''}</g></svg>`;
 
 /* ---------- Recettes des plats du dimanche (4 portions) ---------- */
@@ -248,7 +250,7 @@ document.addEventListener('focusout',()=>setTimeout(()=>{const a=document.active
 }catch(e){}})();
 
 /* ---------- Calendrier du programme ---------- */
-function start(){const s=get('start');if(s)return parse(s);const t=today();return addD(t,-dow(t))}
+function start(){const s=get('start');return parse(s||'2026-12-14')}
 function info(d){
  const days=Math.round((d-start())/864e5),w=Math.max(0,Math.floor(days/7)),week=w+1;
  return{week,started:days>=0,menu:ORD[Math.floor(w/4)%4][w%4],
@@ -314,7 +316,7 @@ function vSalle(){
  <p class="mut" style="margin:6px 0 0">Charge : 1 à 2 reps en réserve. Haut de la fourchette sur toutes les séries = +2,5 kg (haut) ou +5 kg (bas). Si le genou tire, presse en amplitude réduite.</p></div>
  ${G.ex.map(([id,name,n,reps,rest])=>{const l=lastFor(gymSel,id),cur=ses.ex[id]||[];const N=setsN(n,i);
   const g=EXG[id]||['',[],'',''];
-  return `<div class="card"><div class="exh">${pic(id)}<div><h3>${esc(name)}</h3><span class="mut">${N} × ${esc(reps)} · repos ${rest>=60?Math.floor(rest/60)+' min'+(rest%60?' '+rest%60:''):rest+' s'}</span><div class="mut">Matériel : ${esc(g[0])}</div></div></div>
+  return `<div class="card">${IMG.includes(id)?`<img class="ill" src="img/${id}.webp" alt="Illustration : ${esc(name)}" loading="lazy" width="640" height="480">`:''}<div class="exh${IMG.includes(id)?' noimg':''}">${IMG.includes(id)?'':pic(id)}<div><h3>${esc(name)}</h3><span class="mut">${N} × ${esc(reps)} · repos ${rest>=60?Math.floor(rest/60)+' min'+(rest%60?' '+rest%60:''):rest+' s'}</span><div class="mut">Matériel : ${esc(g[0])}</div></div></div>
   <details class="how"><summary>Comment faire</summary><ol class="l">${g[1].map(x=>'<li>'+esc(x)+'</li>').join('')}</ol><p class="mut" style="margin:4px 0">À éviter : ${esc(g[2])}</p><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(g[3])}" target="_blank" rel="noopener">Voir une démo vidéo</a></details>
   ${l?`<div class="last">Dernière fois (${fmt(parse(l.d))}) : ${l.a.filter(s=>s&&s.kg).map(s=>esc(s.kg)+' kg × '+esc(s.r||'?')).join(' · ')}</div>`:''}
   <div class="sets">${Array.from({length:N},(_,k)=>{const s=cur[k]||{};return `<span>S${k+1}</span><input inputmode="decimal" placeholder="kg" aria-label="Série ${k+1} charge" data-in="kg" data-id="${id}" data-k="${k}" value="${esc(s.kg||'')}"><input inputmode="numeric" placeholder="reps" aria-label="Série ${k+1} répétitions" data-in="r" data-id="${id}" data-k="${k}" value="${esc(s.r||'')}"><button class="ok" aria-label="Série faite, lancer le repos" data-act="set" data-id="${id}" data-k="${k}" data-rest="${rest}" aria-pressed="${!!s.ok}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg></button>`}).join('')}</div></div>`}).join('')}
