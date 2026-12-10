@@ -56,6 +56,11 @@ input,textarea{min-height:44px;border:1px solid var(--line);background:var(--bg)
 .seg{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
 .seg button[aria-pressed=true]{background:var(--gold);color:#04101f;border-color:transparent;font-weight:600}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.seg.full{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr))}.seg.full button{padding:0 6px}
+.exl .er{padding:10px 0;border-bottom:1px solid var(--line)}.exl .er:last-child{border:0}.erh{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.vol{color:var(--vio);font-weight:600;white-space:nowrap;font-size:15px}.exl p{margin:2px 0 0;color:var(--mut);font-size:14px}
+.days .day{display:grid;gap:4px;padding:10px 12px;border-bottom:1px solid var(--line);border-radius:4px}.days .day:last-child{border-bottom:0}.days .day.now{background:var(--goldbg);border:1px solid #3d8bff55}.days .day b .tag{margin:0 0 0 6px;font-size:12px}.days .mut{display:inline-block;width:3.2em;font-size:13px}
+.win{border:1px solid var(--gold);background:var(--goldbg);color:var(--ink);border-radius:6px;padding:12px 14px;margin:12px 0;font-weight:600;box-shadow:0 0 24px #3d8bff33}
+.swap{margin-top:8px;min-height:36px;font-size:14px;padding:0 10px;color:var(--vio);background:transparent;border-color:#3d8bff55}
 .meals{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .meals div{background:var(--sf2);border-radius:12px;padding:10px 12px}
 ol.l,ul.l{margin:6px 0;padding-left:22px}ol.l li,ul.l li{margin:4px 0}
@@ -201,7 +206,25 @@ const EXG={
  lc:['Machine leg curl + machine à abduction',['Leg curl : allongé, rouleau au-dessus des talons, ramène les talons vers les fesses.','Abduction : assis, écarte les cuisses contre les coussins.','Mouvements lents, 1 s de pause en contraction.'],'Décoller les hanches du banc.','leg curl allongé machine technique'],
  pl:['Tapis de sol',['Appui sur les avant-bras et la pointe des pieds.','Corps aligné de la tête aux talons, abdos et fessiers serrés.','Respire normalement et tiens le temps indiqué.'],'Fesses trop hautes ou dos creusé.','gainage planche technique']
 };
-const IMG=['sq','bp','row','ohp','crp','rdl','pull','idb','lun','fp','hlr','lp'];
+const DV=(x,y)=>`<line class="e w" x1="${x}" y1="${y-6}" x2="${x}" y2="${y+6}"/>`;
+Object.assign(PIC,{
+ gob:H(67,26)+L('62,35 50,60 72,64 62,82')+L('58,82 72,82')+L('62,37 72,44 70,38')+DV(72,42)+A('100,74 100,40'),
+ dbp:Q('22,62 98,62')+Q('30,62 30,82')+Q('90,62 90,82')+H(28,53)+L('36,57 74,57 86,64 92,82')+L('42,57 39,44 43,32')+DB(43,30)+A('64,48 64,24'),
+ ht:Q('12,58 34,58')+Q('16,58 16,82')+Q('30,58 30,82')+H(22,49)+L('30,56 60,52 78,56 80,82')+C(60,46,7)+A('100,80 100,52'),
+ lpd:Q('104,82 104,8')+Q('104,10 60,10')+Q('60,10 60,18')+Q('42,18 78,18')+Q('40,70 70,70')+H(57,31)+L('56,66 56,40')+L('56,66 76,64 76,82')+L('56,42 66,30 60,18')+A('88,24 88,48'),
+ bss:Q('78,62 104,62')+Q('82,62 82,82')+Q('100,62 100,82')+H(54,22)+L('40,82 42,64 56,58 68,72 86,60')+L('56,58 54,31')+L('54,33 54,54')+DB(54,56)+A('20,48 20,74'),
+ pal:Q('106,82 106,8')+Q('100,40 112,40')+H(40,21)+L('40,30 40,54')+L('38,54 34,68 32,82')+L('42,54 46,68 48,82')+L('40,36 54,40 68,40')+Q('106,40 68,40')+A('54,54 76,54')
+});
+Object.assign(EXG,{
+ gob:['1 haltère tenu contre la poitrine',['Pieds un peu plus larges que les épaules, haltère contre le sternum.','Descends en gardant le buste droit, coudes entre les genoux.','Remonte en poussant dans les talons.'],'Talons qui décollent.','goblet squat haltère technique'],
+ dbp:['Banc plat + 2 haltères',['Allongé, haltères au-dessus de la poitrine, omoplates serrées.','Descends les haltères sur les côtés de la poitrine.','Pousse vers le haut en les rapprochant.'],'Coudes trop écartés à 90°.','développé couché haltères technique'],
+ ht:['Banc + barre avec mousse (ou machine hip thrust)',['Haut du dos contre le banc, barre sur les hanches, pieds à plat.','Monte les hanches jusqu\'à aligner genoux, hanches et épaules.','Serre fort les fessiers 1 s en haut, puis redescends.'],'Cambrer le bas du dos en haut.','hip thrust barre technique'],
+ lpd:['Machine de tirage vertical',['Assis, cuisses calées, mains un peu plus larges que les épaules.','Tire la barre vers le haut de la poitrine, coudes vers le bas.','Remonte lentement bras tendus.'],'Tirer derrière la nuque ou se pencher trop en arrière.','tirage vertical poulie technique'],
+ bss:['Banc + 2 haltères',['Pied arrière posé sur le banc, pied avant un grand pas devant.','Descends le genou arrière vers le sol, buste droit.','Remonte en poussant sur le talon avant.'],'Pied avant trop près du banc.','fentes bulgares haltères technique'],
+ pal:['Poulie à hauteur de poitrine + poignée',['De profil à la poulie, poignée tenue contre la poitrine.','Tends les bras devant toi sans laisser le buste tourner.','Tiens 2 s, ramène, puis change de côté.'],'Laisser les hanches pivoter.','pallof press poulie technique']
+});
+const VARS={sq:['gob','Goblet squat haltère'],bp:['dbp','Développé couché haltères'],rdl:['ht','Hip thrust'],pull:['lpd','Tirage vertical poulie'],lun:['bss','Fentes bulgares'],crp:['pal','Pallof press']};
+const IMG=['sq','bp','row','ohp','crp','rdl','pull','idb','lun','fp','hlr','lp','dip','hrow','lat','arm','lc','pl'];
 const pic=id=>`<svg class="pic" viewBox="0 0 120 90" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3d8bff"/></marker><linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef5ff"/><stop offset="1" stop-color="#9cc4ff"/></linearGradient></defs><line class="gr" x1="6" y1="86" x2="114" y2="86"/><g class="fg">${PIC[id]||''}</g></svg>`;
 
 /* ---------- Recettes des plats du dimanche (4 portions) ---------- */
@@ -272,7 +295,7 @@ function weights(){return Object.keys(D).filter(k=>k.startsWith('m-')).sort().ma
 
 /* ---------- Vues ---------- */
 let view='aujourdhui',matSel=null,gymSel=null,menuSel=null,menuTab='menu',ro=null;
-const segBtns=(arr,cur,act)=>'<div class="seg" role="group">'+arr.map(([v,l])=>`<button data-act="${act}" data-v="${v}" aria-pressed="${v===cur}">${esc(l)}</button>`).join('')+'</div>';
+const segBtns=(arr,cur,act,full)=>'<div class="seg'+(full?' full" style="--n:'+arr.length:'')+'" role="group">'+arr.map(([v,l])=>`<button data-act="${act}" data-v="${v}" aria-pressed="${v===cur}">${esc(l)}</button>`).join('')+'</div>';
 
 function vToday(){
  const t=today(),i=info(t),Q=quests(t),st=get(dayK(t),{}),done=Q.filter(q=>st[q[0]]).length,C=2*Math.PI*58,m=MENUS[i.menu].d[dow(t)];
@@ -281,7 +304,7 @@ function vToday(){
  <div class="hero"><div class="ring"><svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="58" fill="none" stroke="var(--line)" stroke-width="12"/><circle cx="70" cy="70" r="58" fill="none" stroke="var(--gold)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-done/Q.length)}"/></svg><b>${done}/${Q.length}<small>quêtes</small></b></div>
  <div><h3>${i.started?'Semaine '+i.week+' - '+i.phase:'Le programme démarre le '+fmt(start())}</h3>
  <span class="tag g">Menu semaine ${i.menu}</span>${i.gym?'<span class="tag">Salle '+i.gym+'</span>':''}${i.deload?'<span class="tag">Semaine allégée</span>':''}<span class="tag">Série : ${streak()} j</span>${(()=>{const L=level();return `<p class="mut" style="margin:10px 0 0">Niveau ${L.lv} · Rang ${L.rk} · ${L.pc}/100 XP</p><div class="xp"><i style="width:${L.pc}%"></i></div>`})()}</div></div>
- <div class="card">${Q.map(([k,l])=>`<div class="q${st[k]?' done':''}"><input type="checkbox" class="chk" id="q-${k}" data-q="${k}"${st[k]?' checked':''}><label for="q-${k}">${esc(l)}</label></div>`).join('')}</div>
+ ${done===Q.length?'<div class="win">Toutes les quêtes du jour sont validées : +'+Q.length*10+' XP</div>':''}<div class="card">${Q.map(([k,l])=>`<div class="q${st[k]?' done':''}"><input type="checkbox" class="chk" id="q-${k}" data-q="${k}"${st[k]?' checked':''}><label for="q-${k}">${esc(l)}</label></div>`).join('')}</div>
  <div class="row"><button class="pri" data-go="matin">Séance du matin</button>${i.gym?`<button data-go="salle">Ouvrir la séance ${i.gym}</button>`:''}</div>
  <h2>Au menu aujourd'hui</h2><div class="meals"><div><span class="mut">Déjeuner</span><br>${esc(m[0])}</div><div><span class="mut">Dîner</span><br>${esc(m[1])}</div></div>
  <p class="mut">Petit-déjeuner : shaker whey, avoine, banane. Collation : fruit + amandes ou chocolat.${dow(t)===6?' Ce soir : plats en lot de la semaine suivante.':''}</p>
@@ -292,11 +315,11 @@ function vMatin(){
  const t=today(),i=info(t);if(!matSel)matSel=i.morning==='repos'?'A':i.morning;
  const H=HOME[matSel],st=get(dayK(t),{}),tours=st.tours||0,max=matSel==='douce'?2:(i.phase==='Reprise'?3:4);
  return `<h1>Séance du matin</h1><p class="mut">Prévu aujourd'hui : ${i.morning==='repos'?'repos ou étirements':i.morning==='douce'?'version douce':'séance '+i.morning}</p>
- ${segBtns([['A','Séance A'],['B','Séance B'],['douce','Version douce']],matSel,'mat')}
+ ${segBtns([['A','Séance A'],['B','Séance B'],['douce','Douce']],matSel,'mat',1)}
  <div class="card"><h3>1. Échauffement - 4 min</h3><ol class="l">${WARM.map(x=>'<li>'+esc(x)+'</li>').join('')}</ol></div>
  <div class="card"><h3>2. Routine genoux - 5 min</h3><ol class="l">${KNEE.map(x=>'<li>'+esc(x)+'</li>').join('')}</ol></div>
  <div class="card"><h3>3. ${esc(H.t)}</h3><p class="mut">${esc(matSel==='douce'?'2 tours, sans forcer.':TIP_H[i.phase])}</p>
- <table class="stack"><thead><tr><th>Exercice</th><th>Volume</th><th>Consigne</th></tr></thead><tbody>${H.ex.map(e=>`<tr><td>${esc(e[0])}</td><td>${esc(e[1])}</td><td>${esc(e[2])}</td></tr>`).join('')}</tbody></table>
+ <div class="exl">${H.ex.map(e=>`<div class="er"><div class="erh"><b>${esc(e[0])}</b><span class="vol">${esc(e[1])}</span></div>${e[2]?`<p>${esc(e[2])}</p>`:''}</div>`).join('')}</div>
  <p class="mut" style="margin-top:12px">Tours faits</p><div class="seg">${Array.from({length:max},(_,k)=>`<button data-act="tour" data-v="${k+1}" aria-pressed="${tours>k}">Tour ${k+1}</button>`).join('')}</div>
  <div class="row"><span class="mut">Repos :</span><button data-act="timer" data-v="30">30 s</button><button data-act="timer" data-v="45">45 s</button><button data-act="timer" data-v="60">1 min</button></div></div>
  <div class="card"><h3>4. Retour au calme - 3 min</h3><p style="margin:6px 0 0">${esc(COOL)}</p></div>
@@ -311,12 +334,12 @@ function vSalle(){
  const G=GYM[gymSel],key='g-'+ymd(t)+'-'+gymSel,ses=get(key,{ex:{}});
  const hist=Object.keys(D).filter(k=>k.startsWith('g-')&&k.endsWith('-'+gymSel)).sort().reverse().slice(0,4);
  return `<h1>Salle</h1><p class="mut">${i.gym?'Aujourd\'hui : séance '+i.gym:'Pas de salle prévue aujourd\'hui (lundi, mercredi, vendredi)'}</p>
- ${segBtns([['A','Séance A'],['B','Séance B'],['C','Séance C']],gymSel,'gym')}
+ ${segBtns([['A','Séance A'],['B','Séance B'],['C','Séance C']],gymSel,'gym',1)}
  <div class="card"><h3>${esc(G.t)}</h3><p class="mut" style="margin:6px 0 0">Avant : 5 min de vélo ou elliptique, la routine genoux, 2 séries légères. Après : 10 min de cardio. ${esc(TIP_G[i.phase])}${i.deload?' Semaine allégée : une série de moins, charges stables.':''}</p>
  <p class="mut" style="margin:6px 0 0">Charge : 1 à 2 reps en réserve. Haut de la fourchette sur toutes les séries = +2,5 kg (haut) ou +5 kg (bas). Si le genou tire, presse en amplitude réduite.</p></div>
- ${G.ex.map(([id,name,n,reps,rest])=>{const l=lastFor(gymSel,id),cur=ses.ex[id]||[];const N=setsN(n,i);
+ ${G.ex.map(([base,bname,n,reps,rest])=>{const sw=VARS[base]&&get('v-'+base),id=sw?VARS[base][0]:base,name=sw?VARS[base][1]:bname;const l=lastFor(gymSel,id),cur=ses.ex[id]||[];const N=setsN(n,i);
   const g=EXG[id]||['',[],'',''];
-  return `<div class="card">${IMG.includes(id)?`<img class="ill" src="img/${id}.webp" alt="Illustration : ${esc(name)}" loading="lazy" width="640" height="480">`:''}<div class="exh${IMG.includes(id)?' noimg':''}">${IMG.includes(id)?'':pic(id)}<div><h3>${esc(name)}</h3><span class="mut">${N} × ${esc(reps)} · repos ${rest>=60?Math.floor(rest/60)+' min'+(rest%60?' '+rest%60:''):rest+' s'}</span><div class="mut">Matériel : ${esc(g[0])}</div></div></div>
+  return `<div class="card">${IMG.includes(id)?`<img class="ill" src="img/${id}.webp" alt="Illustration : ${esc(name)}" loading="lazy" width="640" height="480">`:''}<div class="exh${IMG.includes(id)?' noimg':''}">${IMG.includes(id)?'':pic(id)}<div><h3>${esc(name)}</h3><span class="mut">${N} × ${esc(reps)} · repos ${rest>=60?Math.floor(rest/60)+' min'+(rest%60?' '+rest%60:''):rest+' s'}</span><div class="mut">Matériel : ${esc(g[0])}</div>${VARS[base]?`<button class="swap" data-act="swap" data-v="${base}">${sw?'Revenir à : '+esc(bname):'Variante : '+esc(VARS[base][1])}</button>`:''}</div></div>
   <details class="how"><summary>Comment faire</summary><ol class="l">${g[1].map(x=>'<li>'+esc(x)+'</li>').join('')}</ol><p class="mut" style="margin:4px 0">À éviter : ${esc(g[2])}</p><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(g[3])}" target="_blank" rel="noopener">Voir une démo vidéo</a></details>
   ${l?`<div class="last">Dernière fois (${fmt(parse(l.d))}) : ${l.a.filter(s=>s&&s.kg).map(s=>esc(s.kg)+' kg × '+esc(s.r||'?')).join(' · ')}</div>`:''}
   <div class="sets">${Array.from({length:N},(_,k)=>{const s=cur[k]||{};return `<span>S${k+1}</span><input inputmode="decimal" placeholder="kg" aria-label="Série ${k+1} charge" data-in="kg" data-id="${id}" data-k="${k}" value="${esc(s.kg||'')}"><input inputmode="numeric" placeholder="reps" aria-label="Série ${k+1} répétitions" data-in="r" data-id="${id}" data-k="${k}" value="${esc(s.r||'')}"><button class="ok" aria-label="Série faite, lancer le repos" data-act="set" data-id="${id}" data-k="${k}" data-rest="${rest}" aria-pressed="${!!s.ok}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg></button>`}).join('')}</div></div>`}).join('')}
@@ -326,11 +349,11 @@ function vSalle(){
 
 function vMenus(){
  const t=today(),i=info(t);if(!menuSel)menuSel=i.menu;
- let h=`<h1>Menus et courses</h1>`+segBtns([['menu','Menus'],['courses','Courses du mois'],['tgtg','Too Good To Go']],menuTab,'mtab');
+ let h=`<h1>Menus et courses</h1>`+segBtns([['menu','Menus'],['courses','Courses'],['tgtg','Anti-gaspi']],menuTab,'mtab',1);
  if(menuTab==='menu'){const M=MENUS[menuSel];
-  h+=segBtns(['A','B','C','D'].map(x=>[x,'Semaine '+x+(x===i.menu?' (en cours)':'')]),menuSel,'msel')+
-  `<div class="card"><h3>Semaine ${menuSel} - ${esc(M.t)}</h3><p class="mut">À cuisiner le dimanche : ${esc(M.lot)}.</p>
-  <table class="stack"><thead><tr><th>Jour</th><th>Déjeuner</th><th>Dîner</th></tr></thead><tbody>${M.d.map((r,k)=>`<tr${menuSel===i.menu&&k===dow(t)?' class="now"':''}><td><b>${DAYS[k]}</b></td><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table></div>
+  h+=segBtns(['A','B','C','D'].map(x=>[x,'Sem. '+x]),menuSel,'msel',1)+
+  `<div class="card"><h3>Semaine ${menuSel} - ${esc(M.t)}${menuSel===i.menu?' <span class="tag g">En cours</span>':''}</h3><p class="mut">À cuisiner le dimanche : ${esc(M.lot)}.</p>
+  <div class="days">${M.d.map((r,k)=>`<div class="day${menuSel===i.menu&&k===dow(t)?' now':''}"><b>${DAYS[k]}${menuSel===i.menu&&k===dow(t)?' <span class="tag g">Aujourd\'hui</span>':''}</b><div><span class="mut">Midi</span>${esc(r[0])}</div><div><span class="mut">Soir</span>${esc(r[1])}</div></div>`).join('')}</div></div>
   <h2>Recettes du dimanche</h2>${MREC[menuSel].map(r=>{const R=REC[r];return `<div class="card"><details class="how" style="border:0;margin:0;padding:0"><summary>${esc(R[0])} - 4 portions</summary><p class="mut" style="margin:6px 0 2px">Ingrédients</p><ul class="l">${R[1].map(x=>'<li>'+esc(x)+'</li>').join('')}</ul><p class="mut" style="margin:6px 0 2px">Étapes</p><ol class="l">${R[2].map(x=>'<li>'+esc(x)+'</li>').join('')}</ol></details></div>`}).join('')}
   <p class="mut">Portions : 150 g de viande ou poisson (cru), 70 g de féculents (cru) ou 200 g de pommes de terre, légumes à volonté. Ordre du mois en cours : ${ORD[Math.floor(Math.max(0,i.week-1)/4)%4].join(', ')}.</p>`}
  else if(menuTab==='courses'){const mk='c-'+ymd(t).slice(0,7),c=get(mk,{});let tot=0,dn=0;
@@ -347,7 +370,7 @@ function vSuivi(){
  return `<h1>Suivi</h1><p class="mut">Une pesée par semaine, même jour, à jeun au réveil. Le tour de taille compte plus que la balance.</p>
  <div class="stats"><div><span>Départ</span><b class="num">${n1(BASE.p)} kg</b></div><div><span>Actuel</span><b class="num">${n1(last.p)} kg</b></div><div><span>Perdu</span><b class="num">${n1(Math.max(0,BASE.p-last.p))} kg</b></div><div><span>Tour de taille</span><b class="num">${waist.length?n1(waist[waist.length-1].t)+' cm':'-'}</b></div></div>
  <div class="card"><h3>Nouvelle mesure</h3><form id="mf" class="form3"><label class="full">Date<input type="date" name="d" value="${ymd(t)}" required></label><label>Poids (kg)<input name="p" inputmode="decimal" placeholder="75,4" required></label><label>Tour de taille (cm)<input name="t" inputmode="decimal" placeholder="facultatif"></label><button class="pri full" type="submit">Enregistrer</button></form></div>
- <h2>Courbe de poids</h2><div class="card"><div class="fig"><svg id="ch" role="img" aria-label="Courbe du poids et objectif 68 à 70 kg"></svg></div><p class="mut" style="margin:8px 0 0">Bande dorée : zone visée 68-70 kg. Pointillés : le rythme prévu. La créatine peut ajouter 1 à 2 kg d'eau les premières semaines.</p></div>
+ <h2>Courbe de poids</h2><div class="card"><div class="fig"><svg id="ch" role="img" aria-label="Courbe du poids et objectif 68 à 70 kg"></svg></div><p class="mut" style="margin:8px 0 0">Bande bleue : zone visée 68-70 kg. Pointillés : le rythme prévu. La créatine peut ajouter 1 à 2 kg d'eau les premières semaines.</p></div>
  <h2>Étapes</h2><div class="card">${STEPS.map(s=>`<div class="q${last.p<=s.p?' done':''}"><label>${esc(s.l)} : ${n1(s.p)} kg</label><span class="mut">${last.p<=s.p?'Atteint':fmt(parse(s.d))}</span></div>`).join('')}</div>
  <h2>Mesures</h2>${W.length?'<div class="card">'+W.slice().reverse().map(w=>`<div class="q"><label>${fmt(parse(w.d))} : <b>${n1(w.p)} kg</b>${w.t?' · '+n1(w.t)+' cm':''}</label><button data-act="mdel" data-v="${esc(w.d)}" aria-label="Supprimer la mesure">Suppr.</button></div>`).join('')+'</div>':'<p class="mut">Aucune mesure enregistrée : ajoute ta première pesée et ton tour de taille ci-dessus.</p>'}
  <h2>Réglages</h2><div class="card"><label class="mut">Début du programme (un lundi)<input type="date" id="st" value="${ymd(start())}"></label>
@@ -406,10 +429,11 @@ document.addEventListener('click',e=>{
  else if(a==='matdone'){const o={...get(dayK(t),{})};o.matin=true;o.genoux=true;put(dayK(t),o);location.hash='aujourdhui'}
  else if(a==='gymdone'){setQ('salle',true);render()}
  else if(a==='set'){const key='g-'+ymd(t)+'-'+gymSel,ses=JSON.parse(JSON.stringify(get(key,{ex:{}})));const arr=ses.ex[b.dataset.id]=ses.ex[b.dataset.id]||[];const k=+b.dataset.k;arr[k]=arr[k]||{};arr[k].ok=!arr[k].ok;put(key,ses);if(arr[k].ok)startTimer(+b.dataset.rest);render()}
+ else if(a==='swap'){put('v-'+v,get('v-'+v)?null:true);render()}
  else if(a==='creset'){put(b.dataset.ck,null);render()}
  else if(a==='mdel'){put('m-'+v,null);render()}
  else if(a==='exp'){const txt=JSON.stringify(D);const m=$('#bkm');try{navigator.clipboard.writeText(txt).then(()=>m.textContent='Sauvegarde copiée : colle-la dans une note.',()=>{$('#bk').value=txt;m.textContent='Copie refusée : sélectionne le texte ci-dessus et copie-le.'})}catch(err){$('#bk').value=txt;m.textContent='Sélectionne le texte ci-dessus et copie-le.'}}
- else if(a==='imp'){const m=$('#bkm');try{const o=JSON.parse($('#bk').value);if(!o||typeof o!=='object')throw 0;for(const k in o)if(/^(d|g|m|c|t)-|^start$/.test(k))put(k,o[k]);m.textContent='Sauvegarde importée.';render()}catch(err){m.textContent='Ce texte n\'est pas une sauvegarde valide.'}}
+ else if(a==='imp'){const m=$('#bkm');try{const o=JSON.parse($('#bk').value);if(!o||typeof o!=='object')throw 0;for(const k in o)if(/^(d|g|m|c|t|v)-|^start$/.test(k))put(k,o[k]);m.textContent='Sauvegarde importée.';render()}catch(err){m.textContent='Ce texte n\'est pas une sauvegarde valide.'}}
 });
 document.addEventListener('change',e=>{
  const el=e.target,t=today();
